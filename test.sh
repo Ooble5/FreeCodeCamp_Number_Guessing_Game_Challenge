@@ -1,3 +1,5 @@
-input="hello"
-n=${#input}
-echo $n
+#!/bin/bash
+GUESS_COUNT=1
+echo $GUESS_COUNT
+GUESS_COUNT=$(( GUESS_COUNT + 1 ))
+echo $GUESS_COUNT

@@ -29,5 +29,33 @@ echo "Welcome back, $USERNAME! You have played $GAMES_PLAYED games, and your bes
 fi
 
 # Secret number script
+echo "Guess the secret number between 1 and 1000:"
+read FIRST_GUESS
+
+GUESS_COUNT=1
+
+SECRET_NUMBER_FUNCTION() {
+  if [[ ! $1 =~ ^[0-9]+$ ]]
+  then
+    echo "That is not an integer, guess again:"
+    read NEW_GUESS
+    SECRET_NUMBER_FUNCTION $NEW_GUESS
+  elif (( $1 < $NUMBER_TO_GUESS ))
+  then
+    GUESS_COUNT=$(( GUESS_COUNT + 1 ))
+    echo "It's higher than that, guess again:"
+    read NEW_GUESS
+    SECRET_NUMBER_FUNCTION $NEW_GUESS
+  elif (( $1 > $NUMBER_TO_GUESS ))
+  then 
+    GUESS_COUNT=$(( GUESS_COUNT + 1 ))
+    echo "It's lower than that, guess again:"
+    read NEW_GUESS
+    SECRET_NUMBER_FUNCTION $NEW_GUESS
+  else
+    echo "You guessed it in $GUESS_COUNT tries. The secret number was $NUMBER_TO_GUESS. Nice job!"
+  fi
+}
+SECRET_NUMBER_FUNCTION $FIRST_GUESS
 
 # Update database
