@@ -4,6 +4,7 @@ PSQL="psql -X --username=freecodecamp --dbname=number_guess -t --no-align -c"
 
 # Generate random number
 NUMBER_TO_GUESS=$((1 + $RANDOM % 1000))
+echo $NUMBER_TO_GUESS
 
 # Ask for username
 echo Enter your username:
@@ -59,3 +60,16 @@ SECRET_NUMBER_FUNCTION() {
 SECRET_NUMBER_FUNCTION $FIRST_GUESS
 
 # Update database
+
+if [[ -z $GAMES_PLAYED ]]
+then
+  INSERT_FIRST_G_P=$($PSQL "UPDATE user_info SET games_played = 1 WHERE username = '$USERNAME'")
+  INSERT_FIRST_BEST=$($PSQL "UPDATE user_info SET best_game = $GUESS_COUNT WHERE username = '$USERNAME'")
+else
+  NEW_GAMES_PLAYED=$(( GAMES_PLAYED + 1 ))
+  INSERT_DATA_G_P=$($PSQL "UPDATE user_info SET games_played = $NEW_GAMES_PLAYED WHERE username = '$USERNAME'")
+  if (( $GUESS_COUNT < $BEST_GAME ))
+  then
+    INSERT_NEW_BEST=$($PSQL "UPDATE user_info SET best_game = $GUESS_COUNT WHERE username = '$USERNAME'")
+  fi
+fi
